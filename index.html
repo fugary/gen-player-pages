@@ -3,16 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gen Player - Your All-in-One Media Center</title>
-    <meta
-      name="description"
-      content="Gen Player 是面向 Apple 全生态（Mac · iPhone · iPad · tvOS）的现代媒体中心，搭载 mpv + VLC 现代双播放内核，全面支持 SMB、WebDAV、Alist、Jellyfin、Emby、Plex、IPTV 与本地文件。"
-    />
+    <title data-i18n="home.title">GenPlayer · 本地视频与 NAS 播放器</title>
+    <meta name="description" content="用 GenPlayer 在 Mac、iPhone、iPad 和 Apple TV 上播放本地视频与 NAS 里的电影。连接 Jellyfin、Emby 或 Plex，也可以用双语字幕逐句跟读。" />
+    <link rel="preload" as="image" href="./assets/film/lake.webp" />
     <script>
       (function () {
         var params = new URLSearchParams(window.location.search);
-        var theme = (params.get('theme') || localStorage.getItem('genplayer-theme') || '').toLowerCase();
-        var lang = (params.get('lang') || localStorage.getItem('genplayer-language') || '').toLowerCase();
+        function saved(key) { try { return localStorage.getItem(key); } catch { return null; } }
+        var theme = (params.get('theme') || saved('genplayer-theme') || '').toLowerCase();
+        var lang = (params.get('lang') || saved('genplayer-language') || '').toLowerCase();
         if (theme !== 'dark' && theme !== 'light') {
           theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         }
@@ -23,442 +22,177 @@
         }
         document.documentElement.setAttribute('data-theme', theme);
         document.documentElement.style.colorScheme = theme;
-        document.documentElement.style.backgroundColor = theme === 'dark' ? '#070812' : '#f4efe8';
+        document.documentElement.style.backgroundColor = theme === 'dark' ? '#101114' : '#f8f8f6';
       })();
     </script>
-    <link rel="stylesheet" href="./assets/styles.css?v=20261025a" />
+    <link rel="icon" href="./assets/app-icon.png" />
+    <link rel="stylesheet" href="./assets/styles.css?v=20261220" />
   </head>
   <body data-page="home">
-    <div class="site-backdrop" aria-hidden="true">
-      <span class="backdrop-orb orb-a"></span>
-      <span class="backdrop-orb orb-b"></span>
-      <span class="backdrop-grid"></span>
-    </div>
-
     <header class="site-header">
       <div class="container nav-shell">
         <a class="brand" href="./index.html">
-          <img class="brand-mark" src="./assets/app-icon.png" alt="Gen Player app icon" />
-          <span>Gen Player</span>
+          <img src="./assets/mark.webp" width="36" height="36" alt="" />
+          GenPlayer
         </a>
-        <nav class="nav-links">
-          <a href="#product" data-i18n="nav.product">产品</a>
-          <a href="#features" data-i18n="nav.features">功能</a>
-          <a href="#scenarios" data-i18n="nav.scenarios">场景</a>
+        <nav id="links" class="nav-links" data-label="nav.menu">
+          <a href="#product" data-i18n="nav.product">媒体库</a>
+          <a href="#scenarios" data-i18n="nav.scenarios">字幕跟读</a>
+          <a href="#features" data-i18n="nav.features">更多功能</a>
           <a href="./changelog.html" data-i18n="nav.changelog">版本记录</a>
-          <a href="./privacy.html" data-i18n="nav.privacy">隐私政策</a>
-          <a href="./feedback.html" data-i18n="nav.feedback">问题反馈</a>
+          <a href="./feedback.html" data-i18n="nav.feedback">支持</a>
         </nav>
-        <div class="header-actions">
-          <div class="nav-download-split">
-            <span class="split-label">App Store</span>
-            <a class="split-btn" href="https://apps.apple.com/cn/app/id6760933333" target="_blank" rel="noopener noreferrer" data-i18n="nav.downloadCn">中国大陆</a>
-            <span class="split-sep" aria-hidden="true">·</span>
-            <a class="split-btn" href="https://apps.apple.com/app/id6760933333" target="_blank" rel="noopener noreferrer" data-i18n="nav.downloadGlobal">其他地区</a>
-          </div>
-          <div class="toolbar">
-            <button type="button" class="toggle" id="themeToggle" aria-label="Theme toggle">◐</button>
-            <button type="button" class="toggle" id="langToggle" aria-label="Language toggle">EN</button>
-          </div>
+        <div class="toolbar">
+          <button id="langToggle" data-label="nav.lang">EN</button>
+          <button id="themeToggle" data-label="nav.theme">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
+          </button>
+          <button id="navToggle" aria-expanded="false" aria-controls="links" data-label="nav.menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
+          </button>
         </div>
       </div>
     </header>
 
     <main>
-      <section class="hero hero-home">
-        <div class="container hero-grid">
-          <div class="hero-copy reveal-on-scroll">
-            <span class="eyebrow" data-i18n="hero.eyebrow">全生态本地与远程媒体中心</span>
-            <p class="hero-kicker" data-i18n="hero.spotlight">专为 Mac、iPhone、iPad 与 Apple TV 打造的现代全能影音体验</p>
-            <h1 data-i18n="hero.title">把文件、媒体库与播放体验整合成一个更统一的入口。</h1>
-            <p class="lead" data-i18n="hero.description">
-              Gen Player 将本地文件整理、SMB / WebDAV / Alist 远程访问、Jellyfin / Emby / Plex 媒体库与 mpv + VLC 现代双播放内核整合到一套更完整的全生态体验里。
-            </p>
+      <section class="hero">
+        <img class="landscape" src="./assets/film/lake.webp" alt="" fetchpriority="high" />
+        <div class="container hero-content">
+          <div class="hero-title">
+            <h1>GenPlayer</h1>
+            <p data-i18n="home.tagline">看 NAS 里的电影，也用电影练听力。</p>
             <div class="hero-actions">
-              <a class="button primary" href="https://apps.apple.com/cn/app/id6760933333" target="_blank" rel="noopener noreferrer" data-i18n="hero.primaryCtaCn">App Store 下载（中国大陆）</a>
-              <a class="button secondary download-global" href="https://apps.apple.com/app/id6760933333" target="_blank" rel="noopener noreferrer" data-i18n="hero.primaryCtaGlobal">App Store（其他地区）</a>
-              <a class="button ghost" href="#features" data-i18n="hero.secondaryCta">查看核心功能</a>
+              <details class="store">
+                <summary class="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M16.8 1c.1 1.3-.4 2.6-1.2 3.5-.9 1-2 1.6-3.3 1.5-.2-1.2.4-2.6 1.2-3.5A5.4 5.4 0 0 1 16.8 1ZM20.9 16.7c-.4 1.3-1 2.4-1.8 3.6-1 1.4-1.9 2.7-3.5 2.7-1.4 0-1.9-.9-3.7-.9s-2.4.9-3.7.9c-1.5 0-2.6-1.6-3.5-2.9C2.8 17.4 1.4 12 3.4 8.7a5.5 5.5 0 0 1 4.7-2.9c1.4 0 2.8 1 3.8 1s2.8-1.2 4.6-1c.8 0 3 .3 4.3 2.4-3.8 2.2-3.6 6.8.1 8.5Z"/></svg>
+                  <span data-i18n="home.store">App Store 下载</span>
+                  <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+                </summary>
+                <div class="store-menu">
+                  <a href="https://apps.apple.com/cn/app/id6760933333" data-i18n="nav.downloadCn">中国大陆</a>
+                  <a href="https://apps.apple.com/app/id6760933333" data-i18n="nav.downloadGlobal">其他地区</a>
+                </div>
+              </details>
+              <a class="watch" href="./assets/film/zh.mp4" data-start="0">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M10 7.7 16.5 12 10 16.3Z" fill="currentColor" stroke="none"/></svg>
+                <span data-i18n="home.trailer">看宣传片</span>
+                <small>01:00</small>
+              </a>
             </div>
-            <div class="hero-proof">
-              <span class="proof-chip" data-i18n="hero.proof1">本地文件 + 远程服务统一管理</span>
-              <span class="proof-chip" data-i18n="hero.proof2">支持离线关联播放与继续观看</span>
-              <span class="proof-chip" data-i18n="hero.proof3">覆盖 Mac · iPhone · iPad · tvOS 全生态</span>
-            </div>
+            <ul class="devices">
+              <li><svg viewBox="0 0 26 20" aria-hidden="true"><rect x="3" y="2" width="20" height="14" rx="1.5"/><path d="M1 18h24"/></svg>Mac</li>
+              <li><svg viewBox="0 0 13 22" aria-hidden="true"><rect x="1" y="1" width="11" height="20" rx="2.5"/><path d="M5 3h3"/></svg>iPhone</li>
+              <li><svg viewBox="0 0 17 22" aria-hidden="true"><rect x="1" y="1" width="15" height="20" rx="2.2"/><path d="M7 18.5h3"/></svg>iPad</li>
+              <li><svg viewBox="0 0 25 20" aria-hidden="true"><rect x="1" y="1" width="23" height="14.5" rx="1.5"/><path d="M8 18.5h9"/></svg>Apple TV</li>
+            </ul>
           </div>
-
-          <div class="hero-visual reveal-on-scroll delay-1">
-            <article class="card stage-card">
-              <!-- macOS Window Mockup -->
-              <div class="mac-window-shell">
-                <div class="mac-window-header">
-                  <div class="mac-traffic-lights" aria-hidden="true">
-                    <span class="mac-dot close"></span>
-                    <span class="mac-dot minimize"></span>
-                    <span class="mac-dot maximize"></span>
-                  </div>
-                  <div class="mac-window-title">
-                    <span>Gen Player</span>
-                    <span class="mac-window-pill">macOS</span>
-                  </div>
-                  <div class="mac-window-meta">
-                    <span class="stage-spec-tag highlight">mpv Core</span>
-                  </div>
-                </div>
-
-                <div class="mac-player-stage">
-                  <div class="stage-overlay-top">
-                    <div class="stage-badge-group">
-                      <span class="stage-spec-tag">4K HDR</span>
-                      <span class="stage-spec-tag">60 FPS</span>
-                      <span class="stage-spec-tag">HEVC</span>
-                    </div>
-                    <span class="stage-spec-tag">自适应无黑边</span>
-                  </div>
-
-                  <div class="stage-center-play" aria-label="Play">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M8 5v14l11-7z" />
-                    </svg>
-                  </div>
-
-                  <div class="stage-subtitle-demo">
-                    <div class="sub-zh">让影音在 Mac、移动端与 Apple TV 间自由流动</div>
-                    <div class="sub-en">Seamless cinema roaming across your Apple ecosystem</div>
-                  </div>
-
-                  <div class="stage-playback-bar">
-                    <div class="timeline-track">
-                      <div class="timeline-fill"></div>
-                    </div>
-                    <div class="timeline-controls">
-                      <span class="timeline-time">01:24:30 / 02:18:45</span>
-                      <div class="timeline-icons">
-                        <span title="ASS/SSA 特效双字幕">[CC] 双字幕</span>
-                        <span title="画中画 PiP">画中画</span>
-                        <span title="杜比音效">Dolby Atmos</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Platforms bar -->
-              <div class="stage-platforms-strip">
-                <span class="platform-pill-item"><svg viewBox="0 0 24 24"><path d="M4 6h16v10H4zM2 18h20v2H2z"/></svg>macOS</span>
-                <span class="platform-pill-item"><svg viewBox="0 0 24 24"><path d="M17 1H7c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zm-5 20c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z"/></svg>iOS</span>
-                <span class="platform-pill-item"><svg viewBox="0 0 24 24"><path d="M19 1H5c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zm-7 21c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>iPadOS</span>
-                <span class="platform-pill-item"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>tvOS</span>
-              </div>
-
-              <div class="stage-header">
-                <span class="stage-label" data-i18n="hero.stageBadge">macOS 桌面端 · 全生态协同</span>
-                <span class="stage-tag" data-i18n="hero.stageTag">双内核 · 4K HDR</span>
-              </div>
-
-              <div class="stage-main">
-                <div>
-                  <p class="stage-title" data-i18n="hero.stageTitle">从桌面级多窗口管理到大屏沉浸播放，全平台体验保持连贯。</p>
-                  <p class="stage-body" data-i18n="hero.stageBody">
-                    针对 macOS 桌面视窗、移动便携与客厅 Apple TV 深度定制原生交互，无缝串联本地影音、家庭 NAS 与云端媒体库。
-                  </p>
-                </div>
-                <div class="stage-pills">
-                  <span class="pill" data-i18n="hero.stagePill1">mpv + VLC 双内核</span>
-                  <span class="pill" data-i18n="hero.stagePill2">Jellyfin / Emby / Plex</span>
-                  <span class="pill" data-i18n="hero.stagePill3">SMB / WebDAV / Alist</span>
-                </div>
-              </div>
-
-              <div class="stage-mini-grid">
-                <article class="mini-card">
-                  <strong data-i18n="hero.stageMini1Title">继续观看</strong>
-                  <span data-i18n="hero.stageMini1Body">历史、收藏与库详情无缝同步跳转</span>
-                </article>
-                <article class="mini-card">
-                  <strong data-i18n="hero.stageMini2Title">桌面与移动</strong>
-                  <span data-i18n="hero.stageMini2Body">Mac 无黑边自适应窗口，移动端离线优先命中</span>
-                </article>
-                <article class="mini-card accent">
-                  <strong data-i18n="hero.stageMini3Title">隐私设计</strong>
-                  <span data-i18n="hero.stageMini3Body">系统级安全存储与隐私空间，不把敏感凭据留在表面</span>
-                </article>
-              </div>
-            </article>
-
-          </div>
+          <nav class="chapters" data-label="home.chapters">
+            <a href="./assets/film/zh.mp4#t=4" data-start="4">
+              <img src="./assets/film/lake.webp" alt="" />
+              <span><small>00:04</small><span data-i18n="home.library">连接片库</span></span>
+            </a>
+            <a href="./assets/film/zh.mp4#t=19" data-start="19">
+              <img src="./assets/film/orbit.webp" alt="" />
+              <span><small>00:19</small><span data-i18n="home.playback">播放与画中画</span></span>
+            </a>
+            <a href="./assets/film/zh.mp4#t=26" data-start="26">
+              <img src="./assets/film/shortcut.webp" alt="" />
+              <span><small>00:26</small><span data-i18n="home.study">双语字幕与跟读</span></span>
+            </a>
+          </nav>
         </div>
       </section>
 
-      <section class="metrics-section">
-        <div class="container metrics-grid">
-          <article class="metric-card reveal-on-scroll">
-            <span class="metric-value" data-i18n="metrics.card1Value">01</span>
-            <h2 data-i18n="metrics.card1Title">一个入口</h2>
-            <p data-i18n="metrics.card1Body">把本地文件、网络协议和媒体服务器收束到统一导航里。</p>
-          </article>
-          <article class="metric-card reveal-on-scroll delay-1">
-            <span class="metric-value" data-i18n="metrics.card2Value">06</span>
-            <h2 data-i18n="metrics.card2Title">多源支持</h2>
-            <p data-i18n="metrics.card2Body">覆盖 SMB、WebDAV、Jellyfin、Emby、本地文件与 VLC 播放能力。</p>
-          </article>
-          <article class="metric-card reveal-on-scroll delay-2">
-            <span class="metric-value" data-i18n="metrics.card3Value">14+</span>
-            <h2 data-i18n="metrics.card3Title">平台兼容</h2>
-            <p data-i18n="metrics.card3Body">面向 iOS 14+，同时照顾 iPhone、iPad 与 tvOS 使用场景。</p>
-          </article>
-          <article class="metric-card reveal-on-scroll delay-3">
-            <span class="metric-value" data-i18n="metrics.card4Value">24/7</span>
-            <h2 data-i18n="metrics.card4Title">随时继续</h2>
-            <p data-i18n="metrics.card4Body">历史、收藏、详情定位与播放器恢复围绕连续观看体验设计。</p>
-          </article>
+      <section id="product" class="container spread reveal-on-scroll">
+        <div class="copy">
+          <h2 data-i18n="home.libraryTitle">昨晚那集，接着看。</h2>
+          <p data-i18n="home.libraryText">在 Jellyfin、Emby 或 Plex 里找到「继续观看」，点一下就能从上次停下的地方接着看。</p>
+          <h3 data-i18n="home.filesTitle">只有一个电影文件夹？</h3>
+          <p data-i18n="home.filesText">用 SMB、WebDAV 或 NFS 打开 NAS 上的文件夹。把常看的目录加入收藏，下次就不用一层层找了。</p>
+          <h3 data-i18n="home.offlineTitle">出门前，先下好几集。</h3>
+          <p data-i18n="home.offlineText">把支持下载的影片存到设备上。在飞机上打开下载中心，没网也能看。</p>
+        </div>
+        <div class="screens">
+          <img class="tv" src="./assets/film/orbit.webp" alt="" width="1440" height="810" />
+          <img id="sources" src="./assets/film/source-zh.webp" loading="lazy" width="660" height="1434" alt="GenPlayer 的 iPhone 添加服务器页面" />
         </div>
       </section>
 
-      <section id="product" class="section">
-        <div class="container">
-          <div class="section-heading reveal-on-scroll">
-            <span class="eyebrow" data-i18n="product.eyebrow">产品定位</span>
-            <h2 data-i18n="product.title">不是只会“打开文件”，而是把媒体管理、浏览和播放连接起来。</h2>
-            <p data-i18n="product.description">
-              Gen Player 把本地文件、远程连接和媒体库浏览放到同一条使用链路里，让找内容、管理内容和继续播放更顺手。
-            </p>
+      <section id="scenarios" class="study">
+        <div class="container spread reveal-on-scroll">
+          <div class="copy">
+            <h2 data-i18n="home.listenTitle">刚才那句，再听一遍。</h2>
+            <p data-i18n="home.listenText">在字幕列表里搜一个词，点回那句台词。打开跟读模式，每句说完都会停一下，留时间给你开口。</p>
+            <blockquote>
+              <span lang="en">“Follow me! I know a <em>shortcut</em> straight through the woods!”</span>
+              <span lang="zh-CN">跟我来！我知道一条穿过树林的捷径！</span>
+            </blockquote>
+            <div class="demo-controls">
+              <button class="button primary" id="listen">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4-8v12m5-16v20m5-16v12m4-8v4"/></svg>
+                <span data-i18n="home.listen">听原声，试着跟读</span>
+              </button>
+              <output id="cue"></output>
+            </div>
+            <small data-i18n="home.deviceNote">跟读适用于 iPhone、iPad 和 Mac 的 mpv 点播。</small>
           </div>
-
-          <div class="showcase-grid">
-            <article class="card manifesto-card reveal-on-scroll">
-              <div class="card-heading">
-                <span class="card-kicker" data-i18n="product.card1Kicker">为什么是 Gen Player</span>
-                <h3 data-i18n="product.card1Title">统一入口，而不是功能堆叠。</h3>
-              </div>
-              <p data-i18n="product.card1Body">
-                在同一个应用里处理本地文件、远程协议连接和媒体库浏览，让文件管理、海报墙与播放器之间不再断裂。
-              </p>
-              <div class="feature-list">
-                <div class="feature-list-item">
-                  <strong data-i18n="product.point1Title">Mac 桌面原生生产力</strong>
-                  <span data-i18n="product.point1Body">画幅自适应无黑边播放、窗口置顶、多窗口独立播放、快捷键与实况文本取词。</span>
-                </div>
-                <div class="feature-list-item">
-                  <strong data-i18n="product.point2Title">更强一致性</strong>
-                  <span data-i18n="product.point2Body">历史、收藏、详情定位和上下文菜单行为在 Mac、移动端与 Apple TV 保持统一。</span>
-                </div>
-                <div class="feature-list-item">
-                  <strong data-i18n="product.point3Title">更适合媒体使用流</strong>
-                  <span data-i18n="product.point3Body">围绕“找到内容、继续播放、离线回看”来设计页面关系。</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="card journey-card reveal-on-scroll delay-1">
-              <div class="card-heading">
-                <span class="card-kicker" data-i18n="flow.eyebrow">体验链路</span>
-                <h3 data-i18n="flow.title">把典型使用路径做成更顺手的链路。</h3>
-              </div>
-              <div class="journey-steps">
-                <div class="journey-step">
-                  <span class="step-index">01</span>
-                  <div>
-                    <strong data-i18n="flow.step1Title">连接你的媒体来源</strong>
-                    <p data-i18n="flow.step1Body">支持本地文件、家庭 NAS (SMB/WebDAV)、Alist 云盘和 Jellyfin / Emby / Plex 媒体服务器。</p>
-                  </div>
-                </div>
-                <div class="journey-step">
-                  <span class="step-index">02</span>
-                  <div>
-                    <strong data-i18n="flow.step2Title">从海报墙或文件列表快速进入</strong>
-                    <p data-i18n="flow.step2Body">Mac 端支持平滑翻页货架与缩略图切换，多端保持高清晰度海报与剧集结构。</p>
-                  </div>
-                </div>
-                <div class="journey-step">
-                  <span class="step-index">03</span>
-                  <div>
-                    <strong data-i18n="flow.step3Title">优先命中离线文件，再无缝回退流媒体</strong>
-                    <p data-i18n="flow.step3Body">下载中心与播放器链路协同，自动跨季连播并同步回传播放进度至服务器。</p>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
+          <video id="sample" playsinline preload="none" poster="./assets/film/shortcut.webp" src="./assets/film/shortcut.mp4" width="540" height="960" data-label="home.listen"></video>
         </div>
       </section>
 
-      <section id="features" class="section section-soft">
-        <div class="container">
-          <div class="section-heading reveal-on-scroll">
-            <span class="eyebrow" data-i18n="features.eyebrow">核心功能</span>
-            <h2 data-i18n="features.title">围绕文件、连接、播放、隐私和连续体验做一体化设计。</h2>
-            <p data-i18n="features.description">从文件管理到远程连接，再到播放、历史和隐私能力，所有核心功能都围绕同一套体验协同工作。</p>
-          </div>
-
-          <div class="feature-grid">
-            <article class="card feature-card reveal-on-scroll">
-              <span class="icon-badge" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-              </span>
-              <h3 data-i18n="features.macTitle">macOS 桌面体验</h3>
-              <p data-i18n="features.macBody">支持画幅自适应无黑边、多窗口独立播放、置顶播放、原生画中画、实况文本取词、截图合成与快捷键。</p>
-            </article>
-            <article class="card feature-card reveal-on-scroll delay-1">
-              <span class="icon-badge" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
-              </span>
-              <h3 data-i18n="features.playbackTitle">mpv + VLC 双内核</h3>
-              <p data-i18n="features.playbackBody">默认搭载 mpv 极速渲染与 ASS/SSA 特效双字幕，可随时平滑切换 VLC 内核，通吃几乎所有媒体格式。</p>
-            </article>
-            <article class="card feature-card reveal-on-scroll delay-2">
-              <span class="icon-badge" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
-              </span>
-              <h3 data-i18n="features.remoteTitle">全协议远程连接</h3>
-              <p data-i18n="features.remoteBody">全面支持 SMB、WebDAV、Alist，并支持导入 IPTV (M3U) 播放列表与 XMLTV 电子节目指南 (EPG)。</p>
-            </article>
-            <article class="card feature-card reveal-on-scroll">
-              <span class="icon-badge" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
-              </span>
-              <h3 data-i18n="features.libraryTitle">深度媒体库集成</h3>
-              <p data-i18n="features.libraryBody">完美适配 Jellyfin、Emby 与 Plex，提供精美海报墙、16:9 剧照缩略图、自动选集与跨季连播。</p>
-            </article>
-            <article class="card feature-card reveal-on-scroll delay-1">
-              <span class="icon-badge" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-              </span>
-              <h3 data-i18n="features.fileTitle">本地文件与安全存储</h3>
-              <p data-i18n="features.fileBody">支持 macOS 本地文件夹安全书签管理、移动端文件整理、隐私空间与应用锁防护。</p>
-            </article>
-            <article class="card feature-card reveal-on-scroll delay-2">
-              <span class="icon-badge" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              </span>
-              <h3 data-i18n="features.historyTitle">智能历史与断点续播</h3>
-              <p data-i18n="features.historyBody">统一记录本地与远程媒体的观看进度，无缝回传同步至服务器，让每次播放随时继续。</p>
-            </article>
-          </div>
+      <section id="features" class="container extras reveal-on-scroll">
+        <h2 data-i18n="home.more">播放时还能做什么？</h2>
+        <div>
+          <details>
+            <summary data-i18n="home.engines">切换内核、音轨和字幕</summary>
+            <p data-i18n="home.enginesText">可在 mpv 和 VLC 之间切换。看片时能换原声或配音、加载外挂字幕，也能同时显示两条字幕。HDR 播放取决于片源、设备和播放内核。</p>
+          </details>
+          <details>
+            <summary data-i18n="home.words">生成字幕、翻译和取词</summary>
+            <p data-i18n="home.wordsText">没有字幕时，可以从音轨生成字幕，再翻译成你熟悉的语言。遇到画面里的生词，暂停后用实况文本选中它。可用功能取决于设备、系统版本和语言。</p>
+          </details>
+          <details>
+            <summary data-i18n="home.pip">画中画和后台播放</summary>
+            <p data-i18n="home.pipText">回消息时把视频缩进小窗。只想听声音，可以让音频在后台继续播放。</p>
+          </details>
+          <details>
+            <summary data-i18n="home.live">IPTV 直播和节目单</summary>
+            <p data-i18n="home.liveText">导入自己的 M3U 播放列表和 XMLTV 节目单，收藏常看的频道。GenPlayer 不提供片源或直播频道。</p>
+          </details>
+          <details>
+            <summary data-i18n="home.private">隐私空间</summary>
+            <p data-i18n="home.privateText">为私密文件夹或服务器上锁。再次访问时，在应用里用 PIN 码或设备支持的生物识别解锁。</p>
+          </details>
         </div>
       </section>
 
-      <section class="section">
-        <div class="container spotlight-shell">
-          <div class="spotlight-copy reveal-on-scroll">
-            <span class="eyebrow" data-i18n="download.eyebrow">下载中心</span>
-            <h2 data-i18n="download.title">下载中心正在从 MVP 进化为“离线关联播放”的核心能力。</h2>
-            <p data-i18n="download.body">下载中心正在成为离线播放的重要一环，让已下载内容可以更自然地回到详情页和播放器。</p>
-            <div class="hero-actions">
-              <a class="button primary" href="./feedback.html" data-i18n="download.primaryCta">告诉我们你的使用场景</a>
-              <a class="button secondary" href="./privacy.html" data-i18n="download.secondaryCta">查看隐私与数据处理</a>
-            </div>
-          </div>
-
-          <div class="spotlight-panels reveal-on-scroll delay-1">
-            <article class="card spotlight-card">
-              <span class="spotlight-index">01</span>
-              <h3 data-i18n="download.card1Title">任务状态机完整化</h3>
-              <p data-i18n="download.card1Body">覆盖 queued、downloading、paused、completed、failed、canceled 等完整生命周期。</p>
-            </article>
-            <article class="card spotlight-card">
-              <span class="spotlight-index">02</span>
-              <h3 data-i18n="download.card2Title">离线文件与媒体项绑定</h3>
-              <p data-i18n="download.card2Body">通过 server、remoteItemId 或 remotePath 建立映射，让下载结果真正能回到媒体详情和播放器。</p>
-            </article>
-            <article class="card spotlight-card">
-              <span class="spotlight-index">03</span>
-              <h3 data-i18n="download.card3Title">优先离线、缺失回退流媒体</h3>
-              <p data-i18n="download.card3Body">播放时先命中本地下载，再按原链路回退远程播放，保证体验连贯不打断。</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section-soft">
-        <div class="container">
-          <div class="section-heading reveal-on-scroll">
-            <span class="eyebrow" data-i18n="support.eyebrow">支持范围</span>
-            <h2 data-i18n="support.title">连接你已经在使用的媒体来源，而不是要求你重新迁移生态。</h2>
-          </div>
-          <div class="support-grid support-grid-modern">
-            <div class="card support-item reveal-on-scroll">
-              <span>SMB</span>
-              <small data-i18n="support.smb">局域网共享与 NAS 高速访问</small>
-            </div>
-            <div class="card support-item reveal-on-scroll delay-1">
-              <span>WebDAV</span>
-              <small data-i18n="support.webdav">兼容 Alist 与多样化 WebDAV 服务</small>
-            </div>
-            <div class="card support-item reveal-on-scroll delay-2">
-              <span>Jellyfin</span>
-              <small data-i18n="support.jellyfin">媒体库浏览、详情与历史关联</small>
-            </div>
-            <div class="card support-item reveal-on-scroll">
-              <span>Emby</span>
-              <small data-i18n="support.emby">海报墙浏览与远程播放协同</small>
-            </div>
-            <div class="card support-item reveal-on-scroll delay-1">
-              <span>Plex</span>
-              <small data-i18n="support.plex">个人媒体库接入与远程流媒体</small>
-            </div>
-            <div class="card support-item reveal-on-scroll delay-2">
-              <span>IPTV</span>
-              <small data-i18n="support.iptv">M3U 频道直播与 XMLTV 节目单</small>
-            </div>
-            <div class="card support-item reveal-on-scroll">
-              <span>Local Files</span>
-              <small data-i18n="support.local">Mac 安全书签、文件 App 与照片导入</small>
-            </div>
-            <div class="card support-item reveal-on-scroll delay-1">
-              <span>Dual Core</span>
-              <small data-i18n="support.vlc">mpv + VLC 现代双播放内核</small>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="scenarios" class="section">
-        <div class="container">
-          <div class="section-heading reveal-on-scroll">
-            <span class="eyebrow" data-i18n="scenarios.eyebrow">使用场景</span>
-            <h2 data-i18n="scenarios.title">既适合 Mac 专业影音与个人整理，也适合家庭服务器与大屏影音室。</h2>
-          </div>
-          <div class="scenario-grid">
-            <article class="card scenario-card reveal-on-scroll">
-              <span class="scenario-label" data-i18n="scenarios.case1Label">桌面办公与影音</span>
-              <h3 data-i18n="scenarios.case1Title">Mac 桌面专业影音</h3>
-              <p data-i18n="scenarios.case1Body">在 Mac 上享受自适应无黑边观影与画中画置顶，支持拖拽播放、视频字幕提取与多窗口独立播放。</p>
-            </article>
-            <article class="card scenario-card reveal-on-scroll delay-1">
-              <span class="scenario-label" data-i18n="scenarios.case2Label">家庭服务器与大屏</span>
-              <h3 data-i18n="scenarios.case2Title">家庭 NAS 与 Apple TV 影音室</h3>
-              <p data-i18n="scenarios.case2Body">连接 SMB、WebDAV 与家庭媒体库，在客厅 Apple TV 上畅享 4K HDR 大屏海报墙与全景声震撼体验。</p>
-            </article>
-            <article class="card scenario-card reveal-on-scroll delay-2">
-              <span class="scenario-label" data-i18n="scenarios.case3Label">随身移动漫游</span>
-              <h3 data-i18n="scenarios.case3Title">iPhone / iPad 随身观影</h3>
-              <p data-i18n="scenarios.case3Body">支持离线下载随身看、手势触控与 iPhone Duo 折叠双屏优化，通勤路上断点无缝接续。</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="container">
-          <div class="card roadmap-card reveal-on-scroll">
-            <div class="roadmap-copy">
-            <span class="eyebrow" data-i18n="roadmap.eyebrow">路线图</span>
-              <h2 data-i18n="roadmap.title">继续推进多端同步、下载中心和更完整的离线关联播放。</h2>
-              <p data-i18n="roadmap.body">当前重点方向包括下载中心深化、历史/收藏/服务器数据一致性，以及未来的同步与扩展能力。</p>
-            </div>
-            <div class="hero-actions">
-              <a class="button primary" href="https://apps.apple.com/cn/app/id6760933333" target="_blank" rel="noopener noreferrer" data-i18n="roadmap.primaryCtaCn">前往 App Store（中国大陆）</a>
-              <a class="button secondary download-global" href="https://apps.apple.com/app/id6760933333" target="_blank" rel="noopener noreferrer" data-i18n="roadmap.primaryCtaGlobal">App Store（其他地区）</a>
-              <a class="button secondary" href="./feedback.html" data-i18n="roadmap.secondaryCta">提交问题反馈</a>
-            </div>
-          </div>
+      <section id="download" class="download">
+        <img src="./assets/mark.webp" width="80" height="80" alt="" />
+        <h2 data-i18n="home.get">在 App Store 获取 GenPlayer</h2>
+        <div class="hero-actions">
+          <a class="button primary" href="https://apps.apple.com/cn/app/id6760933333" data-i18n="nav.downloadCn">中国大陆</a>
+          <a class="button secondary" href="https://apps.apple.com/app/id6760933333" data-i18n="nav.downloadGlobal">其他地区</a>
         </div>
       </section>
     </main>
 
+    <dialog id="film" data-label="home.trailer">
+      <form method="dialog">
+        <span>GenPlayer</span>
+        <button data-label="home.close" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+        </button>
+      </form>
+      <video controls playsinline preload="none" width="1280" height="720" data-label="home.trailer"></video>
+      <div class="film-note">
+        <span data-i18n="home.note">片中包含应用截图和演示动画。</span>
+        <a href="./assets/film/zh.mp4" data-i18n="home.fallback">直接打开视频</a>
+      </div>
+    </dialog>
+
     <footer class="site-footer">
       <div class="container footer-shell">
-        <p>© <span id="year"></span> Gen Player</p>
+        <p>© <span id="year"></span> GenPlayer</p>
         <div class="footer-links">
           <a href="https://apps.apple.com/cn/app/id6760933333" target="_blank" rel="noopener noreferrer" data-i18n="footer.downloadCn">App Store（中国大陆）</a>
           <a href="https://apps.apple.com/app/id6760933333" target="_blank" rel="noopener noreferrer" data-i18n="footer.downloadGlobal">App Store（其他地区）</a>
@@ -469,6 +203,6 @@
       </div>
     </footer>
 
-    <script src="./assets/site.js?v=20261025a"></script>
+    <script src="./assets/site.js?v=20261220"></script>
   </body>
 </html>

@@ -7,157 +7,68 @@ const queryParams = new URLSearchParams(window.location.search);
 const dictionaries = {
   'zh-CN': {
     nav: {
-      product: '产品',
-      features: '功能',
-      scenarios: '场景',
-      privacy: '隐私政策',
-      feedback: '问题反馈',
-      changelog: '版本记录',
-      download: 'App Store',
-      downloadCn: '中国大陆',
-      downloadGlobal: '其他地区',
-      home: '首页'
+      product: "媒体库",
+      scenarios: "字幕跟读",
+      features: "更多功能",
+      changelog: "版本记录",
+      privacy: "隐私政策",
+      feedback: "支持",
+      download: "下载",
+      downloadCn: "中国大陆",
+      downloadGlobal: "其他地区",
+      home: "首页",
+      menu: "网站导航",
+      theme: "切换明暗主题",
+      lang: "Switch to English"
     },
-    hero: {
-      eyebrow: '全生态本地与远程媒体中心',
-      spotlight: '专为 Mac、iPhone、iPad 与 Apple TV 打造的现代全能影音体验',
-      title: '把文件、媒体库与播放体验整合成一个更统一的入口。',
-      description: 'Gen Player 将本地文件整理、SMB / WebDAV / Alist 远程访问、Jellyfin / Emby / Plex 媒体库与 mpv + VLC 现代双播放内核整合到一套更完整的全生态体验里。',
-      primaryCta: '在 App Store 下载',
-      primaryCtaCn: 'App Store 下载（中国大陆）',
-      primaryCtaGlobal: 'App Store（其他地区）',
-      secondaryCta: '查看核心功能',
-      proof1: '本地文件 + 远程服务统一管理',
-      proof2: '支持离线关联播放与继续观看',
-      proof3: '覆盖 Mac · iPhone · iPad · tvOS 全生态',
-      note1Label: '当前播放',
-      note1Title: '离线优先，缺失时再回退流媒体',
-      note2Label: '下一步重点',
-      note2Title: '多端同步、下载中心深化、离线关联播放',
-      stageBadge: 'macOS 桌面端 · 全生态协同',
-      stageTag: '双内核 · 4K HDR',
-      stageTitle: '从桌面级多窗口管理到大屏沉浸播放，全平台体验保持连贯。',
-      stageBody: '针对 macOS 桌面视窗、移动便携与客厅 Apple TV 深度定制原生交互，无缝串联本地影音、家庭 NAS 与云端媒体库。',
-      stagePill1: 'mpv + VLC 双内核',
-      stagePill2: 'Jellyfin / Emby / Plex',
-      stagePill3: 'SMB / WebDAV / Alist',
-      stageMini1Title: '继续观看',
-      stageMini1Body: '历史、收藏与库详情无缝同步跳转',
-      stageMini2Title: '桌面与移动',
-      stageMini2Body: 'Mac 无黑边自适应窗口，移动端离线优先命中',
-      stageMini3Title: '隐私设计',
-      stageMini3Body: '系统级安全存储与隐私空间，不把敏感凭据留在表面'
-    },
-    metrics: {
-      card1Value: '01',
-      card1Title: '一个入口',
-      card1Body: '把本地文件、网络协议、云盘和媒体服务器收束到统一导航里。',
-      card2Value: '08+',
-      card2Title: '多源支持',
-      card2Body: '全面支持 SMB、WebDAV、Alist、Jellyfin、Emby、Plex、IPTV 直播与本地文件。',
-      card3Value: '4 端',
-      card3Title: '全生态覆盖',
-      card3Body: '完美原生适配 macOS、iOS、iPadOS 与 tvOS，桌面大屏与移动无缝衔接。',
-      card4Value: '双核',
-      card4Title: '现代双内核',
-      card4Body: 'mpv 高性能硬解与特效双字幕，叠加 VLC 超强格式兼容，随时自由切换。'
-    },
-    product: {
-      eyebrow: '产品定位',
-      title: '不是只会“打开文件”，而是把媒体管理、浏览和播放连接起来。',
-      description: 'Gen Player 把本地文件、远程连接和媒体库浏览放到同一条使用链路里，让找内容、管理内容和继续播放更顺手。',
-      card1Kicker: '为什么是 Gen Player',
-      card1Title: '统一入口，而不是功能堆叠。',
-      card1Body: '在同一个应用里处理本地文件、远程协议连接和媒体库浏览，让文件管理、海报墙与播放器之间不再断裂。',
-      point1Title: 'Mac 桌面原生生产力',
-      point1Body: '画幅自适应无黑边播放、窗口置顶、多窗口独立播放、快捷键与实况文本取词。',
-      point2Title: '更强一致性',
-      point2Body: '历史、收藏、详情定位和上下文菜单行为在 Mac、移动端与 Apple TV 保持统一。',
-      point3Title: '更适合媒体使用流',
-      point3Body: '围绕“找到内容、继续播放、离线回看”来设计页面关系。'
-    },
-    flow: {
-      eyebrow: '体验链路',
-      title: '把典型使用路径做成更顺手的链路。',
-      step1Title: '连接你的媒体来源',
-      step1Body: '支持本地文件、家庭 NAS (SMB/WebDAV)、Alist 云盘和 Jellyfin / Emby / Plex 媒体服务器。',
-      step2Title: '从海报墙或文件列表快速进入',
-      step2Body: 'Mac 端支持平滑翻页货架与缩略图切换，多端保持高清晰度海报与剧集结构。',
-      step3Title: '优先命中离线文件，再无缝回退流媒体',
-      step3Body: '下载中心与播放器链路协同，自动跨季连播并同步回传播放进度至服务器。'
-    },
-    features: {
-      eyebrow: '核心功能',
-      title: '围绕文件、连接、播放、隐私和连续体验做一体化设计。',
-      description: '从文件管理到远程连接，再到双内核播放、历史和隐私能力，所有核心功能都围绕同一套体验协同工作。',
-      macTitle: 'macOS 桌面体验',
-      macBody: '支持画幅自适应无黑边、多窗口独立播放、置顶播放、原生画中画、实况文本取词、截图合成与快捷键。',
-      playbackTitle: 'mpv + VLC 双内核',
-      playbackBody: '默认搭载 mpv 极速渲染与 ASS/SSA 特效双字幕，可随时平滑切换 VLC 内核，通吃几乎所有媒体格式。',
-      remoteTitle: '全协议远程连接',
-      remoteBody: '全面支持 SMB、WebDAV、Alist，并支持导入 IPTV (M3U) 播放列表与 XMLTV 电子节目指南 (EPG)。',
-      libraryTitle: '深度媒体库集成',
-      libraryBody: '完美适配 Jellyfin、Emby 与 Plex，提供精美海报墙、16:9 剧照缩略图、自动选集与跨季连播。',
-      fileTitle: '本地文件与安全存储',
-      fileBody: '支持 macOS 本地文件夹安全书签管理、移动端文件整理、隐私空间与应用锁防护。',
-      historyTitle: '智能历史与断点续播',
-      historyBody: '统一记录本地与远程媒体的观看进度，无缝回传同步至服务器，让每次播放随时继续。',
-      privacyTitle: '隐私与安全',
-      privacyBody: '当前没有自建服务器，主要数据在客户设备本地处理，敏感凭据通过系统级安全存储保护。'
-    },
-    download: {
-      eyebrow: '下载中心',
-      title: '下载中心正在从 MVP 进化为“离线关联播放”的核心能力。',
-      body: '下载中心正在成为离线播放的重要一环，让已下载内容可以更自然地回到详情页和播放器。',
-      primaryCta: '告诉我们你的使用场景',
-      secondaryCta: '查看隐私与数据处理',
-      card1Title: '任务状态机完整化',
-      card1Body: '覆盖 queued、downloading、paused、completed、failed、canceled 等完整生命周期。',
-      card2Title: '离线文件与媒体项绑定',
-      card2Body: '通过 server、remoteItemId 或 remotePath 建立映射，让下载结果真正能回到媒体详情和播放器。',
-      card3Title: '优先离线、缺失回退流媒体',
-      card3Body: '播放时先命中本地下载，再按原链路回退远程播放，保证体验连贯不打断。'
-    },
-    support: {
-      eyebrow: '支持范围',
-      title: '连接你已经在使用的媒体来源，而不是要求你重新迁移生态。',
-      smb: '局域网共享与 NAS 高速访问',
-      webdav: '兼容 Alist 与多样化 WebDAV 服务',
-      jellyfin: '媒体库浏览、详情与历史关联',
-      emby: '海报墙浏览与远程播放协同',
-      plex: '个人媒体库接入与远程流媒体',
-      iptv: 'M3U 频道直播与 XMLTV 节目单',
-      local: 'Mac 安全书签、文件 App 与照片导入',
-      vlc: 'mpv + VLC 现代双播放内核'
-    },
-    scenarios: {
-      eyebrow: '使用场景',
-      title: '既适合 Mac 专业影音与个人整理，也适合家庭服务器与大屏影音室。',
-      case1Label: '桌面办公与影音',
-      case1Title: 'Mac 桌面专业影音',
-      case1Body: '在 Mac 上享受自适应无黑边观影与画中画置顶，支持拖拽播放、视频字幕提取与多窗口独立播放。',
-      case2Label: '家庭服务器与大屏',
-      case2Title: '家庭 NAS 与 Apple TV 影音室',
-      case2Body: '连接 SMB、WebDAV 与家庭媒体库，在客厅 Apple TV 上畅享 4K HDR 大屏海报墙与全景声震撼体验。',
-      case3Label: '随身移动漫游',
-      case3Title: 'iPhone / iPad 随身观影',
-      case3Body: '支持离线下载随身看、手势触控与 iPhone Duo 折叠双屏优化，通勤路上断点无缝接续。'
-    },
-    roadmap: {
-      eyebrow: '路线图',
-      title: '继续推进多端同步、下载中心和更完整的离线关联播放。',
-      body: '当前重点方向包括下载中心深化、历史/收藏/服务器数据一致性，以及未来的同步与扩展能力。',
-      primaryCta: '前往 App Store 下载',
-      primaryCtaCn: '前往 App Store（中国大陆）',
-      primaryCtaGlobal: 'App Store（其他地区）',
-      secondaryCta: '提交问题反馈'
+    home: {
+      title: "GenPlayer · 本地视频与 NAS 播放器",
+      description: "用 GenPlayer 在 Mac、iPhone、iPad 和 Apple TV 上播放本地视频与 NAS 里的电影。连接 Jellyfin、Emby 或 Plex，也可以用双语字幕逐句跟读。",
+      tagline: "看 NAS 里的电影，也用电影练听力。",
+      trailer: "看宣传片",
+      store: "App Store 下载",
+      chapters: "从章节开始播放宣传片",
+      library: "连接片库",
+      playback: "播放与画中画",
+      study: "双语字幕与跟读",
+      close: "关闭影片",
+      note: "片中包含应用截图和演示动画。",
+      fallback: "直接打开视频",
+      libraryTitle: "昨晚那集，接着看。",
+      libraryText: "在 Jellyfin、Emby 或 Plex 里找到「继续观看」，点一下就能从上次停下的地方接着看。",
+      filesTitle: "只有一个电影文件夹？",
+      filesText: "用 SMB、WebDAV 或 NFS 打开 NAS 上的文件夹。把常看的目录加入收藏，下次就不用一层层找了。",
+      offlineTitle: "出门前，先下好几集。",
+      offlineText: "把支持下载的影片存到设备上。在飞机上打开下载中心，没网也能看。",
+      sourceAlt: "GenPlayer 的 iPhone 添加服务器页面",
+      listenTitle: "刚才那句，再听一遍。",
+      listenText: "在字幕列表里搜一个词，点回那句台词。打开跟读模式，每句说完都会停一下，留时间给你开口。",
+      listen: "听原声，试着跟读",
+      again: "再听一次",
+      stop: "停止",
+      retry: "请用视频控件播放",
+      playing: "正在播放原声",
+      turn: "轮到你了",
+      deviceNote: "跟读适用于 iPhone、iPad 和 Mac 的 mpv 点播。",
+      more: "播放时还能做什么？",
+      engines: "切换内核、音轨和字幕",
+      enginesText: "可在 mpv 和 VLC 之间切换。看片时能换原声或配音、加载外挂字幕，也能同时显示两条字幕。HDR 播放取决于片源、设备和播放内核。",
+      words: "生成字幕、翻译和取词",
+      wordsText: "没有字幕时，可以从音轨生成字幕，再翻译成你熟悉的语言。遇到画面里的生词，暂停后用实况文本选中它。可用功能取决于设备、系统版本和语言。",
+      pip: "画中画和后台播放",
+      pipText: "回消息时把视频缩进小窗。只想听声音，可以让音频在后台继续播放。",
+      live: "IPTV 直播和节目单",
+      liveText: "导入自己的 M3U 播放列表和 XMLTV 节目单，收藏常看的频道。GenPlayer 不提供片源或直播频道。",
+      private: "隐私空间",
+      privateText: "为私密文件夹或服务器上锁。再次访问时，在应用里用 PIN 码或设备支持的生物识别解锁。",
+      get: "在 App Store 获取 GenPlayer"
     },
     privacyPage: {
       eyebrow: '隐私政策',
       kicker: '应用数据与隐私说明',
       title: '隐私政策',
       updated: '最后更新：2026-03-20',
-      description: '本页说明 Gen Player 在本地媒体、远程服务连接、历史记录、收藏和支持沟通中涉及的数据处理方式。当前没有自建服务器，相关数据主要保存在你的设备上。',
+      description: '本页说明 GenPlayer 在本地媒体、远程服务连接、历史记录、收藏和支持沟通中涉及的数据处理方式。当前没有自建服务器，相关数据主要保存在你的设备上。',
       proof1: '本地优先的数据方向',
       proof2: '敏感信息走安全存储',
       proof3: '历史与收藏由用户控制',
@@ -178,7 +89,7 @@ const dictionaries = {
       summary1Badge: '本地',
       summary1Kicker: '本地优先',
       summary1Title: '本地文件处理优先在设备侧完成',
-      summary1Body: 'Gen Player 的核心能力围绕本地访问、远程连接和播放体验展开，不以收集用户内容为产品前提；当前没有自建服务器，主要数据处理发生在客户本地设备。',
+      summary1Body: 'GenPlayer 的核心能力围绕本地访问、远程连接和播放体验展开，不以收集用户内容为产品前提；当前没有自建服务器，主要数据处理发生在客户本地设备。',
       summary2Badge: '安全',
       summary2Kicker: '安全处理',
       summary2Title: '敏感信息通过更安全的方式处理',
@@ -188,7 +99,7 @@ const dictionaries = {
       summary3Title: '历史、收藏和联系信息可由用户主动控制',
       summary3Body: '你可以在应用内删除本地记录，也可以通过支持邮箱联系更新或删除主动提交的反馈信息。',
       section1Title: '1. 我们处理哪些信息',
-      section1Body: 'Gen Player 的核心能力以本地文件访问、远程媒体连接和播放体验为主。当前没有自建服务器，应用主要处理你在设备本地使用时产生或主动提供的信息，例如服务器地址、用户名、访问令牌、播放历史、收藏状态，以及你主动发起反馈时填写的联系方式。',
+      section1Body: 'GenPlayer 的核心能力以本地文件访问、远程媒体连接和播放体验为主。当前没有自建服务器，应用主要处理你在设备本地使用时产生或主动提供的信息，例如服务器地址、用户名、访问令牌、播放历史、收藏状态，以及你主动发起反馈时填写的联系方式。',
       section2Title: '2. 本地文件与远程服务连接',
       section2Body: '本地文件内容主要在你的设备上处理。对于 SMB、WebDAV、Jellyfin、Emby 等远程服务，应用会在你主动配置后使用对应凭据进行连接。当前没有自建服务器承接这些数据，敏感凭据应通过安全存储方案保存在设备侧，不用于公开展示或出售。',
       section3Title: '3. 历史记录、收藏与个性化功能',
@@ -213,7 +124,7 @@ const dictionaries = {
     feedbackPage: {
       eyebrow: '问题反馈与支持',
       title: '问题反馈与支持',
-      description: '如果你在使用 Gen Player 时遇到问题，欢迎通过下方方式联系。',
+      description: '如果你在使用 GenPlayer 时遇到问题，欢迎通过下方方式联系。',
       stat1Label: '首选渠道',
       stat1Value: '反馈表单',
       stat2Label: '建议附上',
@@ -255,7 +166,7 @@ const dictionaries = {
       stat3Label: '日志语言',
       stat3Value: '中文 · English',
       v209Title: 'v2.0.9',
-      v209Date: "待上架",
+      v209Date: "发布日期：2026-12-18",
       v209Item1: "新增自动、速度优先和质量优先三种翻译模式（iOS、macOS）。",
       v209Item2: "优化双字幕菜单与选轨体验，支持先点击再拖动第二字幕，减少误触。",
       v209Item3: "播放器和播放列表新增季集编号、当前集数与总集数显示。",
@@ -427,157 +338,68 @@ const dictionaries = {
   },
   en: {
     nav: {
-      product: 'Product',
-      features: 'Features',
-      scenarios: 'Scenarios',
-      privacy: 'Privacy',
-      feedback: 'Support',
-      changelog: 'Release Notes',
-      download: 'App Store',
-      downloadCn: 'China',
-      downloadGlobal: 'Global',
-      home: 'Home'
+      product: "Library",
+      scenarios: "Shadowing",
+      features: "Features",
+      changelog: "Release notes",
+      privacy: "Privacy",
+      feedback: "Support",
+      download: "Download",
+      downloadCn: "Mainland China",
+      downloadGlobal: "Other regions",
+      home: "Home",
+      menu: "Navigation",
+      theme: "Switch color theme",
+      lang: "切换到中文"
     },
-    hero: {
-      eyebrow: 'Unified Media Center for Apple Ecosystem',
-      spotlight: 'Crafted for Mac, iPhone, iPad, and Apple TV with modern media playback',
-      title: 'Bring files, libraries, and playback together in one clearer experience.',
-      description: 'Gen Player combines local file management, SMB / WebDAV / Alist access, Jellyfin / Emby / Plex libraries, and modern mpv + VLC dual playback engines into one cohesive experience across your Apple devices.',
-      primaryCta: 'Download on the App Store',
-      primaryCtaCn: 'Download (China App Store)',
-      primaryCtaGlobal: 'App Store (Global)',
-      secondaryCta: 'Explore features',
-      proof1: 'Manage local files and remote services together',
-      proof2: 'Built around offline-linked playback and resume flows',
-      proof3: 'Native for Mac, iPhone, iPad, and tvOS',
-      note1Label: 'Now Playing',
-      note1Title: 'Offline first, then stream only when needed',
-      note2Label: 'Next Focus',
-      note2Title: 'Multi-device sync, deeper downloads, offline-linked playback',
-      stageBadge: 'macOS Desktop & Cross-Platform',
-      stageTag: 'Dual Engines · 4K HDR',
-      stageTitle: 'From desktop multi-window workflows to big-screen cinema, the experience stays unified.',
-      stageBody: 'Native interactions tailored for macOS windows, mobile touch, and Apple TV Siri Remote — seamlessly bridging local storage, home NAS, and media servers.',
-      stagePill1: 'mpv + VLC Dual Engine',
-      stagePill2: 'Jellyfin / Emby / Plex',
-      stagePill3: 'SMB / WebDAV / Alist',
-      stageMini1Title: 'Continue Watching',
-      stageMini1Body: 'Synced history, favorites, and library navigation across all devices',
-      stageMini2Title: 'Desktop & Mobile',
-      stageMini2Body: 'Aspect-ratio adaptive window on Mac, offline-first on mobile',
-      stageMini3Title: 'Privacy & Security',
-      stageMini3Body: 'Device-level secure storage with privacy space for credentials'
-    },
-    metrics: {
-      card1Value: '01',
-      card1Title: 'One entry point',
-      card1Body: 'Bring local files, network protocols, cloud storage, and media servers into one sleek interface.',
-      card2Value: '08+',
-      card2Title: 'Multi-source support',
-      card2Body: 'Covers SMB, WebDAV, Alist, Jellyfin, Emby, Plex, IPTV live channels, and local media.',
-      card3Value: '4 Platforms',
-      card3Title: 'Full Apple ecosystem',
-      card3Body: 'Native on macOS, iOS, iPadOS, and tvOS — seamlessly moving from your desk to the big screen.',
-      card4Value: 'Dual Core',
-      card4Title: 'mpv + VLC engines',
-      card4Body: 'mpv hardware-accelerated rendering with ASS effects, plus VLC format versatility.'
-    },
-    product: {
-      eyebrow: 'Product',
-      title: 'More than opening files: a unified cinema hub across Mac, mobile, and living room.',
-      description: 'Gen Player brings local storage, NAS connections, media server libraries, and live streams into one cohesive experience designed specifically for Apple hardware.',
-      card1Kicker: 'Why Gen Player',
-      card1Title: 'A true desktop-class macOS experience, not a scaled-up mobile app.',
-      card1Body: 'Built natively for Mac with aspect-ratio adaptive playback, multi-window support, Live Text extraction, snapshot creation, and trackpad gestures.',
-      point1Title: 'Mac desktop power',
-      point1Body: 'Black-bar free adaptive window sizing, PiP pinning, drag-and-drop, and keyboard shortcuts.',
-      point2Title: 'Cross-device consistency',
-      point2Body: 'Playback history, resume points, and favorites stay aligned on Mac, mobile, and Apple TV.',
-      point3Title: 'High fidelity & smart subtitles',
-      point3Body: '4K HDR tone mapping, ASS/SSA dual subtitles, audio subtitle generation, and live translation.'
-    },
-    flow: {
-      eyebrow: 'Experience Flow',
-      title: 'The core usage path is designed to feel naturally connected.',
-      step1Title: 'Connect your media sources',
-      step1Body: 'Mount local folders, SMB shares, WebDAV, Alist, or connect Jellyfin / Emby / Plex servers.',
-      step2Title: 'Browse poster walls & thumbnails',
-      step2Body: 'Smooth shelf navigation with arrow paging on Mac, and rich 16:9 landscape views across all platforms.',
-      step3Title: 'Play with dual engines & sync back',
-      step3Body: 'Offline files play first, seasons auto-advance, and watch progress reports back to your server.'
-    },
-    features: {
-      eyebrow: 'Core features',
-      title: 'A unified design around files, connectivity, playback, privacy, and continuity.',
-      description: 'File management, remote access, playback, history, and privacy features are designed to work together as one experience.',
-      macTitle: 'macOS Desktop Features',
-      macBody: 'Aspect-ratio adaptive window without black bars, independent multi-windows, PiP pinning, Live Text selection, and snapshot exports.',
-      playbackTitle: 'mpv + VLC Dual Core',
-      playbackBody: 'Powered by mpv for high-performance rendering and rich ASS subtitle styling, with VLC fallback for maximum codec coverage.',
-      remoteTitle: 'Comprehensive Protocols',
-      remoteBody: 'Native support for SMB, WebDAV, Alist cloud mounts, plus IPTV (M3U) playlists with XMLTV EPG program guides.',
-      libraryTitle: 'Media Server Integration',
-      libraryBody: 'Deep Jellyfin, Emby, and Plex support with poster walls, 16:9 episode backdrops, and binge-watching auto play.',
-      fileTitle: 'Local Files & Privacy',
-      fileBody: 'macOS secure folder bookmarks, iOS file management, privacy space locking with Face ID / Touch ID.',
-      historyTitle: 'Smart Resume & Progress Sync',
-      historyBody: 'Remembers playback timestamps everywhere and syncs watching state back to your remote servers.',
-      privacyTitle: 'Privacy and security',
-      privacyBody: 'There is no self-hosted application backend; most data stays on the customer device and sensitive credentials are protected with secure storage.'
-    },
-    download: {
-      eyebrow: 'Download Center',
-      title: 'The download center is evolving from an MVP into the core of offline-linked playback.',
-      body: 'The download center is becoming a key part of offline playback, helping downloaded media return naturally to details and playback.',
-      primaryCta: 'Tell us your use case',
-      secondaryCta: 'Review privacy details',
-      card1Title: 'A complete task state machine',
-      card1Body: 'Cover queued, downloading, paused, completed, failed, and canceled states across the full lifecycle.',
-      card2Title: 'Offline files mapped back to media items',
-      card2Body: 'Use server, remote item ID, or remote path bindings so downloaded files reconnect cleanly to details and playback.',
-      card3Title: 'Offline first, streaming fallback second',
-      card3Body: 'Playback should prefer local downloads first and then return to the original remote path when needed.'
-    },
-    support: {
-      eyebrow: 'What it supports',
-      title: 'Works with the media sources you already use instead of forcing a new ecosystem.',
-      smb: 'LAN shares & Gigabit NAS access',
-      webdav: 'Alist & broad WebDAV storage services',
-      jellyfin: 'Poster browsing, collections & progress sync',
-      emby: 'High-res poster wall & streaming handoff',
-      plex: 'Personal media server & remote streaming',
-      iptv: 'M3U live playlists with EPG guides',
-      local: 'Mac security bookmarks, Files app & photo import',
-      vlc: 'mpv + VLC dual playback engines'
-    },
-    scenarios: {
-      eyebrow: 'Scenarios',
-      title: 'Designed for Mac productivity, home servers, and cinema on the big screen.',
-      case1Label: 'Desktop Productivity',
-      case1Title: 'Professional Mac Workspace',
-      case1Body: 'Watch in floating PiP while working, drag-and-drop files directly, and copy subtitle text with Live Text.',
-      case2Label: 'Private Cloud & Living Room',
-      case2Title: 'Home NAS & Apple TV Theater',
-      case2Body: 'Stream high-bitrate 4K HDR movies directly from your home NAS to Apple TV with full Siri Remote navigation.',
-      case3Label: 'Mobile Roaming',
-      case3Title: 'iPhone & iPad on the Go',
-      case3Body: 'Save offline downloads for your commute, with iPhone Duo dual-screen folding layout and intuitive touch gestures.'
-    },
-    roadmap: {
-      eyebrow: 'Roadmap',
-      title: 'Next up: multi-device sync, a deeper download center, and richer offline-linked playback.',
-      body: 'Current priorities include deeper download workflows, consistency across history, favorites, and servers, plus future sync and extensibility.',
-      primaryCta: 'Download on the App Store',
-      primaryCtaCn: 'App Store (China)',
-      primaryCtaGlobal: 'App Store (Global)',
-      secondaryCta: 'Send feedback'
+    home: {
+      title: "GenPlayer · Local and NAS video player",
+      description: "Play local videos and stream from your NAS, Jellyfin, Emby or Plex on Mac, iPhone, iPad and Apple TV. Practice dialogue with dual subtitles and Shadowing Mode.",
+      tagline: "Stream from your NAS. Practice a line of dialogue.",
+      trailer: "Watch the film",
+      store: "App Store",
+      chapters: "Play the film from a chapter",
+      library: "Your library",
+      playback: "Playback & PiP",
+      study: "Dual subtitles & shadowing",
+      close: "Close film",
+      note: "Includes app screenshots and illustrative animations.",
+      fallback: "Open video file",
+      libraryTitle: "Back to last night’s episode.",
+      libraryText: "Open Continue Watching in Jellyfin, Emby or Plex and pick up right where you left off.",
+      filesTitle: "Just a folder of movies?",
+      filesText: "Open a folder on your NAS over SMB, WebDAV or NFS. Save it to Favorites to skip the folder hunt next time.",
+      offlineTitle: "A few episodes for the road.",
+      offlineText: "Download supported videos to your device, then open Downloads to watch offline on your flight.",
+      sourceAlt: "Server options in GenPlayer on iPhone",
+      listenTitle: "Hear that line again.",
+      listenText: "Search the subtitles for a word and tap a line to replay it. In Shadowing Mode, GenPlayer pauses after each line so you can say it aloud.",
+      listen: "Listen and repeat",
+      again: "Play it again",
+      stop: "Stop",
+      retry: "Use the video controls",
+      playing: "Playing the line",
+      turn: "Your turn",
+      deviceNote: "Shadowing is available for on-demand video with mpv on iPhone, iPad and Mac.",
+      more: "While you watch",
+      engines: "Engines, audio and subtitles",
+      enginesText: "Choose mpv or VLC, switch between the original audio and a dub, load external subtitles or display two tracks together. HDR depends on the file, device and playback engine.",
+      words: "Transcription, translation and Live Text",
+      wordsText: "Generate subtitles from speech, then translate them. Pause to select a word in the picture with Live Text. Availability varies by device, OS and language.",
+      pip: "Picture in Picture and background audio",
+      pipText: "Keep the video in a small window while you reply to a message, or leave the audio playing in the background.",
+      live: "Live TV and listings",
+      liveText: "Import your M3U playlist and XMLTV guide, then save favorite channels. GenPlayer does not supply movies or TV channels.",
+      private: "Privacy Space",
+      privateText: "Lock private folders or servers in the app. Unlock them with your PIN or biometrics on supported devices.",
+      get: "Get GenPlayer on the App Store"
     },
     privacyPage: {
       eyebrow: 'Privacy Policy',
-      kicker: 'Gen Player data and privacy overview',
+      kicker: 'GenPlayer data and privacy overview',
       title: 'Privacy Policy',
       updated: 'Last updated: March 20, 2026',
-      description: 'This page explains how Gen Player handles data related to local media, remote service connections, history, favorites, and support communication. There is no self-hosted application backend, and related data is primarily stored on your device.',
+      description: 'This page explains how GenPlayer handles data related to local media, remote service connections, history, favorites, and support communication. There is no self-hosted application backend, and related data is primarily stored on your device.',
       proof1: 'Local-first data direction',
       proof2: 'Sensitive data uses secure storage',
       proof3: 'History and favorites stay user-controlled',
@@ -598,7 +420,7 @@ const dictionaries = {
       summary1Badge: 'LF',
       summary1Kicker: 'Local First',
       summary1Title: 'Local file handling is primarily performed on-device',
-      summary1Body: 'Gen Player centers on local access, remote connectivity, and playback rather than collecting user content as a product requirement. There is no self-hosted application backend collecting this data centrally.',
+      summary1Body: 'GenPlayer centers on local access, remote connectivity, and playback rather than collecting user content as a product requirement. There is no self-hosted application backend collecting this data centrally.',
       summary2Badge: 'SS',
       summary2Kicker: 'Secure Handling',
       summary2Title: 'Sensitive information is handled through safer device-side storage',
@@ -608,7 +430,7 @@ const dictionaries = {
       summary3Title: 'History, favorites, and support details remain under user control',
       summary3Body: 'You can remove local records in the app and contact support to update or delete feedback details you voluntarily submitted.',
       section1Title: '1. Information we process',
-      section1Body: 'Gen Player focuses on local file access, remote media connectivity, and playback. There is currently no self-hosted application backend, so the app primarily processes information stored locally on your device or entered by you, such as server addresses, usernames, access tokens, playback history, favorite states, and support contact details.',
+      section1Body: 'GenPlayer focuses on local file access, remote media connectivity, and playback. There is currently no self-hosted application backend, so the app primarily processes information stored locally on your device or entered by you, such as server addresses, usernames, access tokens, playback history, favorite states, and support contact details.',
       section2Title: '2. Local files and remote connections',
       section2Body: 'Local file content is primarily processed on your device. For SMB, WebDAV, Jellyfin, Emby, and similar services, the app uses credentials only after you configure them. There is no self-hosted application backend receiving these credentials; they should remain in device-side secure storage and are not intended for public display or resale.',
       section3Title: '3. History, favorites, and personalization',
@@ -633,7 +455,7 @@ const dictionaries = {
     feedbackPage: {
       eyebrow: 'Support & Feedback',
       title: 'Support and feedback',
-      description: 'If you run into issues while using Gen Player, please reach out through the options below.',
+      description: 'If you run into issues while using GenPlayer, please reach out through the options below.',
       stat1Label: 'Preferred channel',
       stat1Value: 'Contact form',
       stat2Label: 'Best with',
@@ -674,7 +496,7 @@ const dictionaries = {
       stat3Label: 'Languages',
       stat3Value: '中文 · English',
       v209Title: 'v2.0.9',
-      v209Date: "Awaiting release",
+      v209Date: "Released: 2026-12-18",
       v209Item1: "Added three translation modes on iOS and macOS: Automatic, Prefer Speed, and Prefer Quality.",
       v209Item2: "Improved dual subtitle menus and track selection. Tap or click before dragging secondary subtitles to prevent accidental movement.",
       v209Item3: "Added season and episode numbers, current episode position, and total episode counts to the player and playlists.",
@@ -857,6 +679,14 @@ const flatten = (obj, prefix = '') =>
     return acc;
   }, {});
 
+// Local previews and private browsing can disable persistent storage.
+function readSetting(key) {
+  try { return localStorage.getItem(key); } catch { return null; }
+}
+function saveSetting(key, value) {
+  try { localStorage.setItem(key, value); } catch { /* Keep the current page usable. */ }
+}
+
 const normalizeLanguage = (value) => {
   if (!value) return null;
   const normalized = value.toLowerCase();
@@ -875,7 +705,7 @@ const getQueryTheme = () => {
 const getPreferredLanguage = () => {
   const queryLanguage = getQueryLanguage();
   if (queryLanguage) return queryLanguage;
-  const saved = localStorage.getItem('genplayer-language');
+  const saved = readSetting('genplayer-language');
   const normalizedSaved = normalizeLanguage(saved);
   if (normalizedSaved) return normalizedSaved;
   return normalizeLanguage(navigator.language) || 'en';
@@ -884,7 +714,7 @@ const getPreferredLanguage = () => {
 const getPreferredTheme = () => {
   const queryTheme = getQueryTheme();
   if (queryTheme) return queryTheme;
-  const saved = localStorage.getItem('genplayer-theme');
+  const saved = readSetting('genplayer-theme');
   if (saved === 'light' || saved === 'dark') return saved;
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 };
@@ -903,19 +733,32 @@ const applyLanguage = (language) => {
     if (dict[key]) node.setAttribute('placeholder', dict[key]);
   });
 
+  document.querySelectorAll('[data-label]').forEach((node) => {
+    node.setAttribute('aria-label', dict[node.dataset.label]);
+  });
+  const sources = document.getElementById('sources');
+  if (sources) {
+    const locale = language === 'zh-CN' ? 'zh' : 'en';
+    sources.src = `./assets/film/source-${locale}.webp`;
+    sources.alt = dict['home.sourceAlt'];
+    document.querySelector('meta[name="description"]').content = dict['home.description'];
+    document.querySelectorAll('[data-start]').forEach((link) => {
+      link.href = `./assets/film/${locale}.mp4#t=${link.dataset.start}`;
+    });
+    document.dispatchEvent(new Event('languagechange'));
+  }
   const langToggle = document.getElementById('langToggle');
   if (langToggle) langToggle.textContent = language === 'zh-CN' ? 'EN' : '中';
-  localStorage.setItem('genplayer-language', language);
+  saveSetting('genplayer-language', language);
 };
 
 const applyTheme = (theme) => {
   document.documentElement.setAttribute('data-theme', theme);
   document.documentElement.style.colorScheme = theme;
-  document.documentElement.style.backgroundColor = theme === 'dark' ? '#070812' : '#f4efe8';
+  document.documentElement.style.backgroundColor = theme === 'dark' ? '#101114' : '#f8f8f6';
   document.body.setAttribute('data-theme', theme);
-  const themeToggle = document.getElementById('themeToggle');
-  if (themeToggle) themeToggle.textContent = theme === 'dark' ? '☀︎' : '◐';
-  localStorage.setItem('genplayer-theme', theme);
+  document.getElementById('themeToggle').setAttribute('aria-pressed', String(theme === 'dark'));
+  saveSetting('genplayer-theme', theme);
 };
 
 const initializeFeedbackForm = () => {
@@ -925,16 +768,16 @@ const initializeFeedbackForm = () => {
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const formData = new FormData(form);
-    const language = localStorage.getItem('genplayer-language') || getPreferredLanguage();
+    const language = document.documentElement.lang;
     const isZh = language === 'zh-CN';
     const subjectMap = {
-      bug: isZh ? 'Gen Player Bug 反馈' : 'Gen Player Bug Report',
-      feature: isZh ? 'Gen Player 功能建议' : 'Gen Player Feature Request',
-      support: isZh ? 'Gen Player 使用咨询' : 'Gen Player Support Request'
+      bug: isZh ? 'GenPlayer Bug 反馈' : 'GenPlayer Bug Report',
+      feature: isZh ? 'GenPlayer 功能建议' : 'GenPlayer Feature Request',
+      support: isZh ? 'GenPlayer 使用咨询' : 'GenPlayer Support Request'
     };
     const topic = formData.get('topic') || 'bug';
     const body = [
-      isZh ? '反馈来源：Gen Player 官网反馈页' : 'Source: Gen Player website feedback page',
+      isZh ? '反馈来源：GenPlayer 官网反馈页' : 'Source: GenPlayer website feedback page',
       `${isZh ? '邮箱' : 'Email'}: ${formData.get('email') || ''}`,
       `${isZh ? '设备信息' : 'Device / OS'}: ${formData.get('device') || ''}`,
       `${isZh ? '详细说明' : 'Details'}:\n${formData.get('message') || ''}`
@@ -944,8 +787,106 @@ const initializeFeedbackForm = () => {
   });
 };
 
+function initializeMenus() {
+  const nav = document.getElementById('links');
+  const toggle = document.getElementById('navToggle');
+  const store = document.querySelector('.store');
+  const showMenu = (open) => {
+    nav.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  };
+  toggle.addEventListener('click', () => {
+    const open = !nav.classList.contains('open');
+    showMenu(open);
+    if (open) nav.querySelector('a').focus();
+  });
+  document.addEventListener('click', (event) => {
+    if (!toggle.contains(event.target)) showMenu(false);
+    if (store && !store.contains(event.target)) store.open = false;
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (nav.classList.contains('open')) {
+      showMenu(false);
+      toggle.focus();
+    }
+    if (store?.open) {
+      store.open = false;
+      store.querySelector('summary').focus();
+    }
+  });
+}
+
+function initializeFilm() {
+  const dialog = document.getElementById('film');
+  if (!dialog) return;
+  const film = dialog.querySelector('video');
+  const sample = document.getElementById('sample');
+  const listen = document.getElementById('listen');
+  const label = listen.querySelector('span');
+  const cue = document.getElementById('cue');
+  const copy = () => dictionaries[document.documentElement.lang].home;
+  let timer;
+  let active = false;
+
+  function finishSample() {
+    active = false;
+    clearInterval(timer);
+    sample.pause();
+    label.textContent = copy().again;
+    cue.textContent = '';
+  }
+  listen.addEventListener('click', () => {
+    if (active) return finishSample();
+    active = true;
+    label.textContent = copy().stop;
+    cue.textContent = copy().playing;
+    sample.currentTime = 0;
+    sample.play().catch((error) => {
+      if (error.name === 'AbortError') return;
+      finishSample();
+      sample.controls = true;
+      cue.textContent = copy().retry;
+    });
+  });
+  sample.addEventListener('ended', () => {
+    if (!active) return;
+    let seconds = 4;
+    const tick = () => { cue.textContent = `${copy().turn} · ${seconds}s`; };
+    tick();
+    timer = setInterval(() => {
+      if (--seconds > 0) tick();
+      else finishSample();
+    }, 1000);
+  });
+  document.addEventListener('languagechange', () => {
+    if (active) finishSample();
+  });
+  if (!dialog.showModal) return;
+  document.querySelectorAll('[data-start]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (active || !sample.paused) finishSample();
+      dialog.querySelector('a').href = link.href;
+      film.src = link.href;
+      dialog.showModal();
+      // Keep native controls available if the browser requires another tap.
+      film.play().catch(() => {});
+    });
+  });
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    film.pause();
+    film.removeAttribute('src');
+    film.load();
+  });
+}
+
 const initializeRevealObserver = () => {
-  const nodes = document.querySelectorAll('.reveal-on-scroll');
+  const nodes = document.querySelectorAll('.spread, .extras');
   if (!nodes.length) return;
 
   if (!('IntersectionObserver' in window)) {
@@ -978,7 +919,7 @@ const initialize = () => {
   document.getElementById('year')?.replaceChildren(document.createTextNode(String(new Date().getFullYear())));
 
   document.getElementById('langToggle')?.addEventListener('click', () => {
-    const current = localStorage.getItem('genplayer-language') || language;
+    const current = document.documentElement.lang;
     applyLanguage(current === 'zh-CN' ? 'en' : 'zh-CN');
   });
 
@@ -987,6 +928,8 @@ const initialize = () => {
     applyTheme(current === 'dark' ? 'light' : 'dark');
   });
 
+  initializeMenus();
+  initializeFilm();
   initializeFeedbackForm();
   initializeRevealObserver();
 };
